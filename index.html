@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rural Health Symptom Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🏥</span>
+                    <h1 data-en="Rural Health Symptom Checker" data-ne="ग्रामीण स्वास्थ्य लक्षण जाँचकर्ता">
+                        Rural Health Symptom Checker
+                    </h1>
+                </div>
+                <button class="lang-btn" onclick="toggleLanguage()">
+                    <span class="lang-icon">🌐</span>
+                    <span id="lang-text">नेपाली</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Disclaimer Banner -->
+        <div class="disclaimer-banner">
+            <span class="warning-icon">⚠️</span>
+            <p data-en="This tool does NOT provide medical diagnosis. It only gives basic health guidance. Always consult a healthcare professional for proper medical advice." 
+               data-ne="यस उपकरणले चिकित्सकीय निदान प्रदान गर्दैन। यसले केवल आधारभूत स्वास्थ्य मार्गदर्शन दिन्छ। उचित चिकित्सा सल्लाहका लागि सधैं स्वास्थ्यकर्मीसँग परामर्श गर्नुहोस्।">
+                This tool does NOT provide medical diagnosis. It only gives basic health guidance. Always consult a healthcare professional for proper medical advice.
+            </p>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2 data-en="How are you feeling?" data-ne="तपाईंलाई कस्तो महसुस भइरहेको छ?">
+                    How are you feeling?
+                </h2>
+                
+                <div class="form-group">
+                    <label for="symptoms" data-en="Enter your symptoms" data-ne="आफ्ना लक्षणहरू प्रविष्ट गर्नुहोस्">
+                        Enter your symptoms
+                    </label>
+                    <textarea 
+                        id="symptoms" 
+                        rows="3" 
+                        placeholder="Example: fever, headache, stomach pain..."
+                        data-placeholder-en="Example: fever, headache, stomach pain..."
+                        data-placeholder-ne="उदाहरण: ज्वरो, टाउको दुखाइ, पेट दुखाइ..."
+                    ></textarea>
+                </div>
+
+                <!-- Example Symptoms -->
+                <div class="examples">
+                    <p class="examples-label" data-en="Common symptoms:" data-ne="सामान्य लक्षणहरू:">
+                        Common symptoms:
+                    </p>
+                    <div class="example-tags">
+                        <span class="tag" onclick="addSymptom('fever')">🌡️ Fever</span>
+                        <span class="tag" onclick="addSymptom('headache')">🤕 Headache</span>
+                        <span class="tag" onclick="addSymptom('cough')">🗣️ Cough</span>
+                        <span class="tag" onclick="addSymptom('stomach pain')">🤢 Stomach Pain</span>
+                        <span class="tag" onclick="addSymptom('vomiting')">🤮 Vomiting</span>
+                        <span class="tag" onclick="addSymptom('chest pain')">💔 Chest Pain</span>
+                        <span class="tag" onclick="addSymptom('breathing')">😮‍💨 Breathing Issue</span>
+                        <span class="tag" onclick="addSymptom('diarrhea')">💩 Diarrhea</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="severity" data-en="Severity" data-ne="गम्भीरता">
+                            Severity
+                        </label>
+                        <select id="severity">
+                            <option value="mild" data-en="Mild" data-ne="हल्का">Mild</option>
+                            <option value="moderate" data-en="Moderate" data-ne="मध्यम">Moderate</option>
+                            <option value="severe" data-en="Severe" data-ne="गम्भीर">Severe</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group half">
+                        <label for="duration" data-en="Duration" data-ne="अवधि">
+                            Duration
+                        </label>
+                        <select id="duration">
+                            <option value="1" data-en="1 day" data-ne="१ दिन">1 day</option>
+                            <option value="2-3" data-en="2–3 days" data-ne="२–३ दिन">2–3 days</option>
+                            <option value="more" data-en="More than 3 days" data-ne="३ दिन भन्दा बढी">More than 3 days</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="check-btn" onclick="checkHealth()">
+                    <span class="btn-icon">🔍</span>
+                    <span data-en="Check My Health Situation" data-ne="मेरो स्वास्थ्य अवस्था जाँच गर्नुहोस्">
+                        Check My Health Situation
+                    </span>
+                </button>
+            </section>
+
+            <!-- Result Section -->
+            <section id="result-section" class="result-section hidden">
+                <div id="result-card" class="result-card">
+                    <div class="result-header">
+                        <span id="result-icon" class="result-icon"></span>
+                        <h3 id="result-title"></h3>
+                    </div>
+                    <div class="result-body">
+                        <p id="result-message"></p>
+                        <div id="result-actions" class="result-actions"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emergency Contact Section -->
+            <section class="emergency-section">
+                <h3 data-en="Emergency Contacts" data-ne="आपतकालीन सम्पर्कहरू">
+                    Emergency Contacts
+                </h3>
+                <div class="contact-cards">
+                    <div class="contact-card emergency">
+                        <span class="contact-icon">🚑</span>
+                        <div class="contact-info">
+                            <span class="contact-label" data-en="Ambulance" data-ne="एम्बुलेन्स">Ambulance</span>
+                            <span class="contact-number">102</span>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <span class="contact-icon">📞</span>
+                        <div class="contact-info">
+                            <span class="contact-label" data-en="Health Info" data-ne="स्वास्थ्य जानकारी">Health Info</span>
+                            <span class="contact-number">1115</span>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <span class="contact-icon">🆘</span>
+                        <div class="contact-info">
+                            <span class="contact-label" data-en="Police" data-ne="प्रहरी">Police</span>
+                            <span class="contact-number">100</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p data-en="Made for rural communities in Nepal. Stay healthy! 🙏" 
+               data-ne="नेपालका ग्रामीण समुदायका लागि बनाइएको। स्वस्थ रहनुहोस्! 🙏">
+                Made for rural communities in Nepal. Stay healthy! 🙏
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
